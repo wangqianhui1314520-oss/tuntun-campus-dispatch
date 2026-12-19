@@ -1,3 +1,56 @@
+
+# 豚豚 ONE · T02 · #15 · 派给最合适的几个豚豚
+
+> 只邀请可能顺路的同学；逐轮展示为什么先问这个人，区分演练与双方亲自确认的正式订单。
+
+## 一、评委速览
+
+| 检查项 | 状态 | 说明 |
+| --- | --- | --- |
+| 📱 手机适配 | ✅ 达标 | 已声明 viewport，各模块 CSS 提供响应式断点；320–1360 宽无横向溢出，390 宽通过巡检 |
+| 🌗 白色 / 深色双主题 | ✅ 达标 | `theme.css` + `theme.js`：右下角圆形按钮切换，首次跟随 `prefers-color-scheme`，`localStorage` 记忆 |
+| 🐙 提交到 GitHub | ✅ 达标 | 即本仓库（公开），已同步豚豚ONE 新版源码 |
+| 🧾 代码管理 | ✅ 达标 | Git 历史完整；另有统一仓库 `TuntunONE-SAIG-T02`（含七版）与本地 `TuntunONE.bundle` |
+| 🤖 AI 模型声明 | ✅ 已写明 | 意图解析**默认离线规则引擎**；可选 DeepSeek（`deepseek-flash`，配置 `DEEPSEEK_API_KEY` 才启用，只发当前求助/订单文本）；未用其他第三方模型 |
+| 🖥️ 前后端分离 | ⚠️ 同进程 | Python + FastAPI 单进程同时提供 `/api/*` JSON 接口与静态页面（原生 HTML/CSS/JS），**未拆分独立前端服务** |
+| 🗄️ 数据库 | ✅ 达标 | SQLite：`%LOCALAPPDATA%\TuntunONE\15\demo.sqlite3`（或 `plus.sqlite3`），可用 `TUNTUN_ONE_DATA` 指定目录 |
+| 🎬 演示视频 | ⚠️ 无独立视频 | 每个版本目录另附 5 张实拍截图 `01.png`–`05.png`、一页说明与 `验收记录.txt`；`00-本机体验.cmd` 可当场运行 |
+
+## 二、项目亮点
+
+- **十单作战板 + 解释卡**（本版差异化创新）：十题演练逐轮并列展示候选人四维得分与排序理由，一眼看出为什么先问这个人。
+- 区分「演练」与「双方亲自确认的正式订单」。
+- 离线可用；可选 DeepSeek 只做候选解析。
+- 同套代码覆盖七版（完整版 + #11–#16）。
+
+## 三、文件清单与说明
+
+| 文件 / 目录 | 说明 |
+| --- | --- |
+| `README.md` | 本文件 + 原说明 |
+| `index.html` | 单页入口（引入 `app.css`、`theme.css`、`theme.js` 等） |
+| `app.css` / `app.js` | 主界面样式与交互逻辑（导航、服务入口、账本） |
+| `one.css` / `one.js` | 本版差异化界面与逻辑 |
+| `theme.css` / `theme.js` | 浅色 / 深色双主题（右下角按钮，`localStorage` 记忆，跟随系统） |
+| `icons.js` | 内联 SVG 图标集 |
+| `edition.json` | 版本元数据（本版编号 / 名称） |
+| `classmates.json` | 虚构同学档案（演示数据） |
+| `campus.svg` / `tuntun.svg` / `diary-pet.svg` | 校园与吉祥物插图 |
+| `plus.html` / `plus.js` / `plus.css` | 多用户账号版页面（登录 / 账号） |
+| `server.py` | FastAPI 入口：同进程提供 `/api/*` JSON 接口与静态页面 |
+| `accounts.py` / `editions.py` | 账号会话 / 版本开关 |
+| 业务模块 `*.py` | `guard.py` 授权守护、`dispatch.py` 智能派单、`credit.py` 互评信用、`escrow.py` 积分担保、`diary.py` 豚豚日记、`match_one.py` / `intent_model.py` / `language_one.py` 意图理解、`deepseek_one.py` 可选 DeepSeek 适配、`privacy_assistant.py` / `privacy_fields.py` 隐私检查、`pilot_*` / `enterprise.py` / `meeting_*` / `user_model.py` / `rooms.py` / `visitor_*` 通用模块 |
+| 测试 `test_*.py` | 13 个单元测试（`test_credit.py`、`test_editions.py`、`test_enterprise.py`、`test_pilot.py`、`test_dispatch_one.py` 等） |
+| `launcher_one.py` / `manage.py` / `build_one.py` | 启动器 / 管理脚本 / 打包脚本 |
+| `00-本机体验.cmd`、`01-多用户账号版.cmd`、`15-智能派单.cmd` | Windows 启动入口 |
+| `Dockerfile` / `compose.yaml` / `Caddyfile` / `.env.example` | 部署配置 |
+| `requirements*.txt`、`lucide-license.txt`、`*.md`（`credit.md` 等） | 依赖清单、第三方许可与模块说明 |
+| `menu.png`、`rice.png`、`rider.png` 等 | 演示图片素材 |
+
+---
+
+<!-- ===== 以下为原 README 正文 ===== -->
+
 # 豚豚 ONE · T02 · #15 · 派给最合适的几个豚豚
 
 只邀请可能顺路的同学。逐轮展示为什么先问这个人，区分演练与双方亲自确认的正式订单。
