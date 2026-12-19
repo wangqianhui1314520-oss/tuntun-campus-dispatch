@@ -1,0 +1,143 @@
+/* Online assistant; menu layout belongs to the current edition's storefront. */
+.one-setting label span{display:flex;align-items:center;gap:5px;font-weight:650}
+.one-setting label span svg{color:#3774c5}
+.one-setting select{background-color:#f6f9ff;color:#234f87;font-weight:600}
+.mk-mobile .mk-navlink{flex:1}
+#pilot[hidden],#pilot-launch[hidden],#pilot-shade[hidden],#pilot-tips:empty{display:none}
+#pilot,#pilot-launch,#pilot-config{--wave:#2363ec;--sky:#eaf4ff;--sea:#162f50;--slate:#59708c;color:var(--sea)}
+#pilot{display:flex;flex-direction:column;position:fixed;z-index:18;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse 300px 420px at 90% 0,#e0efff,transparent),linear-gradient(155deg,#f0f7ff,#f9fbff 70%,#eef6ff);border:1px solid #dbe8fa;box-shadow:0 8px 34px #1839620a;isolation:isolate}
+#pilot>header,#pilot>header button,#pilot-send,#pilot-note,.pilot-from,.pilot-actions,.pilot-actions button,#pilot-tips,#pilot-tips button,.pilot-prompts button,#pilot-config>div{display:flex;align-items:center}
+#pilot>header{gap:4px;padding:16px;background:#ffffff55;border-bottom:1px solid #d9e7f855}
+#pilot>header img{width:43px;margin-right:5px}
+#pilot>header div{margin-right:auto}
+#pilot>header h2{font-size:17px;line-height:1.38;letter-spacing:.3px}
+#pilot-mode{display:block;margin-top:3px;font-size:12px;color:#365c85}
+#pilot-mode:before{display:inline-block;content:"";width:7px;height:7px;margin:0 6px 1px 0;background:#15b582;border-radius:50%}
+#pilot-mode.unconfigured:before{background:#d57a1b}
+#pilot>header button{width:32px;height:34px;justify-content:center;color:#416389;border-radius:10px}
+#pilot>header button:hover:not(:disabled){background:#ffffffb8;color:var(--wave)}
+#pilot button:disabled{opacity:.46}
+#pilot :focus-visible,#pilot-config :focus-visible,#pilot-launch:focus-visible{outline-color:var(--wave)}
+#pilot-log{flex:1;min-height:0;overflow:auto;padding:19px 17px;scrollbar-width:thin;scrollbar-color:#d3e2f5 transparent;overscroll-behavior:contain;overflow-wrap:anywhere}
+.pilot-intro,.pilot-answer,.pilot-prompts button{background:white;box-shadow:0 3px 14px #31557b08;border:1px solid #e1edfc}
+.pilot-intro,.pilot-answer{padding:15px 16px;line-height:1.75;border-radius:17px}
+.pilot-intro h3{font-size:17px;margin-bottom:4px}
+.pilot-intro p{color:#4b6584}
+#pilot h4{font-size:13px;font-weight:500;color:var(--slate);margin:24px 2px 11px}
+.pilot-prompts{display:grid;gap:10px}
+.pilot-prompts button{font-weight:500;gap:10px;color:#264a79;padding:15px;border-radius:14px;text-align:left}
+.pilot-prompts button svg:first-child{color:var(--wave)}
+.pilot-prompts button svg:last-child{margin-left:auto;color:#7c99be}
+.pilot-prompts button:hover,#pilot-tips button:hover{border-color:#97c4ff;color:var(--wave)}
+.pilot-question{margin:20px 0 15px auto;width:fit-content;max-width:90%;background:linear-gradient(135deg,#367bff,#1e5feb);color:white;border-radius:17px 17px 5px 17px;padding:10px 14px;white-space:pre-wrap;line-height:1.65}
+.pilot-question:first-child{margin-top:0}
+.pilot-from{font-weight:650;gap:7px;margin:0 0 8px}
+.pilot-from img{width:30px;height:30px;padding:3px;border:1px solid #dceafe;background:white;border-radius:50%}
+.pilot-from small{font-size:11px;font-weight:500;color:var(--slate)}
+.pilot-from svg{color:var(--wave)}
+.pilot-answer{font-size:14px;padding:12px 14px}
+.pilot-answer p{white-space:pre-wrap}
+.pilot-answer dl{margin:12px 0 0;font-size:13px;color:#364f6e}
+.pilot-answer dl div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed #dde6f1}
+.pilot-answer dt{color:var(--slate);min-width:4em;max-width:47%}
+.pilot-answer dd{margin:0;text-align:right;font-weight:600;flex:1}
+.pilot-actions{gap:6px;flex-wrap:wrap;margin-top:11px}
+.pilot-actions button{justify-content:center;min-height:36px;flex-grow:1;background:var(--sky);color:#1c60c1;gap:4px;padding:6px 9px 6px 12px;font-weight:600;font-size:13px;border-radius:10px}
+.pilot-actions button:first-child,#pilot-send,#pilot-config [type=submit]{background:var(--wave);color:white}
+.pilot-actions button:hover,#pilot-send:hover,#pilot-config button:hover{filter:brightness(.93)}
+.pilot-wait,.pilot-error{font-size:13px;margin:16px 0;color:var(--wave)}
+.pilot-error{color:#af3828}
+#pilot-tips{gap:7px;overflow-x:auto;scrollbar-width:thin;padding:4px 16px 10px;flex-shrink:0}
+#pilot-tips button{flex:none;gap:4px;border-radius:20px;font-size:12px;color:#315279;padding:6px 11px;background:#fff;border:1px solid #d8e7fb}
+#pilot-tips button[data-prompt] svg:last-child{display:none}
+#pilot-tips:has([data-pilot-edit]) button{flex:1;justify-content:center;padding:8px 3px}
+#pilot-form{position:relative;display:flex;margin:0 14px;padding:13px 11px 11px 14px;gap:6px;align-items:end;background:white;border-radius:19px;border:1px solid #bedaff;box-shadow:0 4px 16px #355a8509}
+#pilot-form:focus-within{border-color:#69a4f8;box-shadow:0 0 0 3px #2a7cf410}
+#pilot-input{outline:none!important;flex:1;width:0;padding:0;resize:none;line-height:1.6;min-height:40px;max-height:90px;border:none;background:transparent}
+#pilot-input::placeholder{color:#8294aa}
+#pilot-send{justify-content:center;border-radius:50%;width:38px;height:38px}
+#pilot-note{font-size:12px;color:#617690;justify-content:center;gap:5px;padding:12px 4px 14px}
+#pilot-launch{position:fixed;bottom:28px;right:25px;z-index:17;width:58px;height:58px;border-radius:50%;background:#e2f2ff;border:2px solid white;box-shadow:0 4px 18px #1939662f}
+#pilot-launch img{width:94%;transform:rotate(-9deg)}
+#pilot-launch b{position:absolute;bottom:-2px;right:-3px;background:var(--wave);border:2px solid white;color:white;font-size:11px;padding:1px 5px;border-radius:10px}
+#pilot-config{display:grid;gap:13px;margin-top:20px}
+#pilot-config label{display:grid;gap:5px;font-size:13px;font-weight:600}
+#pilot-config input,#pilot-config select{width:100%;min-width:0;border-radius:11px;border:1px solid #d7e2f1;background:#fbfdff;padding:10px 12px;font-size:14px;font-weight:400}
+#pilot-config p{font-size:13px;line-height:1.7;color:var(--slate)}
+#pilot-config>div{gap:8px;flex-wrap:wrap}
+#pilot-config button{font-size:14px;font-weight:600;color:var(--wave);background:var(--sky);border-radius:12px;padding:10px 14px}
+#pilot-config button:first-child{background:none;color:var(--slate);padding-inline:0;margin-right:auto}
+#pilot-config[data-managed] button{background:var(--wave);color:white;padding-inline:16px;margin-left:auto;margin-right:0}
+#pilot-config[data-managed] button:disabled{opacity:.6;cursor:progress}
+#pilot-config[data-managed] strong{overflow-wrap:anywhere}
+#pilot-result{font-size:13px;color:#265ca8}
+#pilot-result:empty{display:none}
+.pilot-task{margin-top:12px;border-top:1px solid #e3ebf7;padding-top:14px}
+.pilot-task header,.pilot-route,.pilot-subject,.pilot-safe{display:flex;align-items:center;gap:7px}
+.pilot-task header{font-weight:600}.pilot-task header svg{color:var(--wave)}
+.pilot-task header span{margin-left:auto;font-size:12px;color:#86510b;padding:2px 8px;border-radius:7px;background:#fff3c5}
+.pilot-subject{gap:12px;margin:14px 0}
+.pilot-subject img,.pilot-subject i{width:54px;height:54px;border-radius:13px;object-fit:cover;flex:none}
+.pilot-subject i{display:grid;place-items:center;background:#edf5ff;color:var(--wave)}
+.pilot-subject strong{font-size:16px}
+.pilot-subject div div,.pilot-safe{font-size:12px;color:var(--slate)}
+.pilot-subject div div{margin-top:4px}
+.pilot-subject div div svg{color:var(--wave)}
+.pilot-subject div div svg:last-child{color:#d48209}
+.pilot-route{justify-content:space-between;padding:12px 13px;background:#f4f8fd;border-radius:12px;font-size:13px}
+.pilot-route svg{color:#75a0ec}
+.pilot-route div:last-child{text-align:right}
+.pilot-route small{display:block;font-size:12px;color:var(--slate)}
+.pilot-route small:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;border:2px solid var(--wave)}
+.pilot-route div:last-child small:before{border-color:#f5a11d}
+.pilot-safe{margin:10px 0 4px}
+.pilot-safe svg{color:var(--wave)}
+@media(min-width:1080px){
+ body.pilot-open{--shell:min(1392px,100% - 64px);--side:clamp(324px,26.7vw,393px);--gutter:22px}
+ .pilot-open .tt-top{position:sticky;top:0;z-index:16}
+ .pilot-open :is(.tt-wrap,.mk-top,.mk-footer){width:var(--shell);max-width:none}
+ .pilot-open :is(.tt-wrap,.mk-footer){padding-right:calc(var(--side) + var(--gutter))}
+ #pilot{width:var(--side);right:calc((100% - var(--shell))/2);top:96px;height:calc(100dvh - 118px);max-height:850px}
+}
+@media(min-width:1080px) and (max-width:1299px){
+ body.pilot-open{--shell:calc(100% - 42px);--gutter:16px}
+ .pilot-open .one-card,.pilot-open .one-compose{padding:15px}
+ .pilot-open .one-grid{gap:12px}
+ .pilot-open .one-roster{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1079px){
+ .pilot-overlay{overflow:hidden}
+ #pilot-shade{position:fixed;inset:0;z-index:17;background:#142c483b}
+ #pilot{inset:auto 0 0;margin:auto;border-radius:23px 23px 0 0;width:min(100%,590px);height:min(790px,94dvh);padding-bottom:env(safe-area-inset-bottom)}
+ #pilot>header{padding:12px 16px}
+ #pilot>header img{width:40px}
+ #pilot-log{padding:15px 16px}
+ #pilot-note{padding:9px 0}
+ #pilot-input{font-size:16px;line-height:1.35}
+ #pilot h4{margin:17px 0 10px}
+ .pilot-prompts{gap:9px}
+ .pilot-prompts button{padding:14px}
+}
+@media(max-width:910px){
+ #pilot-launch{bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);right:auto;width:52px;height:52px;box-shadow:0 3px 12px #19396621}
+}
+@media(max-width:510px){
+ #pilot{height:100dvh;border-radius:0;border:none}
+ #pilot h4{margin-top:22px}
+ #pilot>header{padding-top:calc(12px + env(safe-area-inset-top))}
+ .pilot-prompts button,.pilot-answer,.pilot-question{font-size:15px}
+ .pilot-subject img,.pilot-subject i{width:60px;height:60px}
+}
+@media(max-width:360px){
+ #pilot-tips button svg{display:none}
+ #pilot>header img{width:29px}
+ #pilot>header{gap:2px;padding-inline:10px}
+ .pilot-actions button{padding-inline:5px}
+}
+@media(max-height:540px){
+ #pilot>header,#pilot-note,#pilot-form{padding-block:6px}
+ #pilot-tips{display:none}
+ #pilot-input{height:39px}
+}
+#pilot-note.managed{line-height:1.5;padding-inline:12px;color:#475f7d}
+#pilot-note.managed svg{flex-shrink:0}

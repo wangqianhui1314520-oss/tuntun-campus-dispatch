@@ -1,0 +1,29 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      TUNTUN_ORIGIN: https://${TUNTUN_SITE:?set TUNTUN_SITE}
+      TUNTUN_INVITE: ${TUNTUN_INVITE:?set TUNTUN_INVITE}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      TUNTUN_DAILY: ${TUNTUN_DAILY:-120}
+    volumes:
+      - app_data:/data
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      TUNTUN_SITE: ${TUNTUN_SITE:?set TUNTUN_SITE}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  app_data:
+  caddy_data:
+  caddy_config:

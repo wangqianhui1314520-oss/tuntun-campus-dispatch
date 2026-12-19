@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214 186">
+<title>小记 · 读书的豚豚（仅供 16 号赛题演示）</title>
+<defs>
+ <linearGradient id="sea" x1=".15" x2=".7" y2="1"><stop stop-color="#93edff"/><stop offset=".5" stop-color="#40b1ed"/><stop offset="1" stop-color="#3471d0"/></linearGradient>
+ <linearGradient id="page" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d6f4fe"/></linearGradient>
+ <linearGradient id="cover" x2=".2" y2="1"><stop stop-color="#ff91a6"/><stop offset="1" stop-color="#dc426b"/></linearGradient>
+</defs>
+<path fill="url(#sea)" d="M103 129Q165 148 174 107Q190 115 183 136Q178 160 120 161Z"/>
+<path fill="url(#sea)" d="M178 128Q146 112 161 84Q171 83 180 103Q188 81 209 90Q209 112 178 128Z"/>
+<path fill="url(#sea)" d="M35 95Q23 45 77 30L104 6Q117 12 116 32Q161 42 162 88C163 172 55 176 35 95Z"/>
+<path fill="url(#page)" d="M41 94C44 64 76 65 91 84C111 64 146 66 150 101Q129 139 89 143Q46 133 41 94Z"/>
+<path d="M50 58Q56 45 75 41" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="8" opacity=".7"/>
+<g fill="#1e3762"><ellipse cx="65" cy="82" rx="6" ry="8"/><ellipse cx="121" cy="82" rx="6" ry="8"/><path d="M85 94Q93 100 101 94Q92 113 85 94"/></g>
+<g fill="white"><circle cx="67" cy="79" r="2.6"/><circle cx="123" cy="79" r="2.6"/></g>
+<g fill="#ff9ca9" opacity=".77"><ellipse cx="53" cy="96" rx="8" ry="4"/><ellipse cx="133" cy="96" rx="8" ry="4"/></g>
+<path fill="#fff6d7" stroke="#e86486" stroke-width="3" d="M30 108Q65 98 95 120Q124 99 160 107L151 150L95 171L39 153Z"/>
+<path fill="url(#cover)" d="M23 111L95 122L166 110L153 163L95 177L36 163Z"/>
+<path d="M95 124V174" stroke="#c4375e" stroke-width="5"/>
+<path fill="#ffefad" d="M123 131L126 138L134 139L128 144L130 151L123 148L116 152L117 144L111 139L120 138Z"/>
+<path fill="url(#sea)" d="M30 100Q15 105 19 124Q23 141 50 136Q59 130 30 100M155 100Q175 101 169 124Q163 140 143 133Q133 126 155 100"/>
+<path fill="#ffbb27" d="M18 41L22 53L33 58L22 62L18 76L14 62L3 58L14 53ZM164 13L168 25L179 29L168 33L164 46L160 33L149 29L160 25Z"/>
+</svg>

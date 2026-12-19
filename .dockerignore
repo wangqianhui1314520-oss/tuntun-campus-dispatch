@@ -1,0 +1,15 @@
+*
+!*.py
+!*.html
+!*.js
+!*.css
+!*.svg
+!*.png
+!*.webp
+!edition.json
+!classmates.json
+!message.schema.json
+!lucide-license.txt
+!requirements.txt
+test_*.py
+qa_*.py

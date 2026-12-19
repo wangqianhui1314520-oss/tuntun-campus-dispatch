@@ -1,0 +1,172 @@
+/* 浅色 / 深色双主题。深色主题只覆盖配色，不改变布局、状态机与数据逻辑。 */
+:root{color-scheme:light}
+html[data-theme=dark]{
+  color-scheme:dark;
+  --ink:#e8eef9;--muted:#9fb0c8;--sub:#a8b7cc;--line:#2b3649;--paper:#161c27;
+  --frame:#0f141c;--faint:#1c2534;--blue:#8aaeff;--brand:#7da4ff;--sun:#e8c04a;
+  --orange:#ff8a5b;--teal:#57d1b5;--surface-shadow:0 4px 15px #0007;
+  background:#0f141c;
+}
+html[data-theme=dark] body{background:#0f141c!important;color:#e8eef9!important}
+html[data-theme=dark] :is(h1,h2,h3,h4,h5){color:inherit}
+html[data-theme=dark] :is(p,small,.tt-key,.tt-sub,.one-note,.one-sub){color:var(--sub)}
+
+/* 外壳：侧栏、顶栏、面板、弹层、表单 */
+html[data-theme=dark] :is(.tt-rail,.tt-top,.tt-panel,.tt-metric,.tt-auth,.tt-authform,.tt-figures>div,.tt-roles button,#tt-pop,#modal,.tt-pop){
+  background:#18202c!important;border-color:#2c384b!important;color:#e8eef9!important;box-shadow:0 8px 30px #0005!important;
+}
+html[data-theme=dark] .tt-rail{border-right:1px solid #2c384b!important}
+html[data-theme=dark] .tt-top{border-bottom:1px solid #2c384b!important}
+html[data-theme=dark] :is(.tt-mark,.tt-mark b){color:#e8eef9}
+html[data-theme=dark] .tt-mark small{color:#9fb0c8}
+html[data-theme=dark] .tt-label,html[data-theme=dark] .tt-safe{color:#8fa0b8}
+html[data-theme=dark] .tt-nav-item{color:#b3c0d4}
+html[data-theme=dark] :is(.tt-nav-item,.tt-icon,.tt-user,.tt-id,.tt-switch,.tt-txt):hover{background:#222c3d!important;color:#a9c4ff!important}
+html[data-theme=dark] .tt-nav-item.selected{color:#fff!important;background:linear-gradient(115deg,#3a76f5,#2c5fe0)!important}
+html[data-theme=dark] .tt-switch{background:#1d2a44!important;color:#a9c4ff!important}
+html[data-theme=dark] .tt-icon{color:#b7c5d9}
+html[data-theme=dark] .tt-tag{background:#1d2940!important;border-color:#31415a!important;color:#a9c4ff!important}
+html[data-theme=dark] .tt-head{background:linear-gradient(140deg,#263a5c,#1d2c46);color:#a9c4ff}
+html[data-theme=dark] .tt-hero{background-color:#1b2f4d!important;background-blend-mode:multiply}
+html[data-theme=dark] .tt-hi h1,html[data-theme=dark] .tt-hi p,html[data-theme=dark] .tt-date{color:#e8eef9}
+html[data-theme=dark] .tt-hi h1 span{color:#a9c4ff}
+html[data-theme=dark] .tt-ghost{background:#18202c!important;color:#a9c4ff!important;border:1px solid #33425a}
+html[data-theme=dark] .tt-order,html[data-theme=dark] .tt-task,html[data-theme=dark] .tt-stat{border-color:#2a3547!important}
+html[data-theme=dark] .tt-pill,html[data-theme=dark] .tt-total{background:#1e2d49!important;color:#9dbcff!important}
+html[data-theme=dark] .tt-pill.done{background:#15382f!important;color:#6be0c2!important}
+html[data-theme=dark] .tt-pill.issue,html[data-theme=dark] .tt-spot.red{background:#3a2019!important;color:#ff9c7d!important}
+html[data-theme=dark] .tt-spot{background:#1d2d47!important;color:#8fb4ff!important}
+html[data-theme=dark] .tt-spot.gold{background:#3b2c12!important;color:#ffc766!important}
+html[data-theme=dark] .tt-spot.pink{background:#3a1f26!important;color:#ff9aa8!important}
+html[data-theme=dark] .tt-spot.mint{background:#143a32!important;color:#62dcc0!important}
+html[data-theme=dark] .tt-writing{background:linear-gradient(120deg,#3a2a28,#2f2a20)!important;color:#ffd9d0!important}
+html[data-theme=dark] .tt-writing div span{color:#f2b3a4!important}
+html[data-theme=dark] .tt-roles button{background:#1b2432!important}
+html[data-theme=dark] .tt-roles button:hover{background:#23314a!important;color:#a9c4ff!important}
+html[data-theme=dark] .tt-authform input{background:#121923!important;color:#e8eef9!important;border-color:#2e3b50!important}
+html[data-theme=dark] #tt-toast{background:#e8eef9f2!important;color:#101722!important}
+
+/* 全局表单与按钮 */
+html[data-theme=dark] input:not([type=checkbox]):not([type=radio]):not([type=range]),
+html[data-theme=dark] textarea,html[data-theme=dark] select{
+  background:#141b26!important;color:#e8eef9!important;border-color:#2e3b50!important;
+}
+html[data-theme=dark] ::placeholder{color:#7f8fa8!important}
+html[data-theme=dark] .primary{color:#fff!important}
+html[data-theme=dark] .soft{background:#1d2a44!important;color:#a9c4ff!important}
+html[data-theme=dark] .light{background:#1b2432!important;border-color:#31405a!important;color:#d6e0f0!important}
+html[data-theme=dark] .light:hover,html[data-theme=dark] .plain:hover{background:#23314a!important}
+html[data-theme=dark] .danger:hover{background:#3a1f26!important;color:#ff9aa8!important}
+html[data-theme=dark] #tt-pop::backdrop,html[data-theme=dark] dialog::backdrop{background:#03060b99}
+
+/* #11 / #12 / #15 的 one 模块 */
+html[data-theme=dark] :is(.one-card,.one-compose,.one-fold,.one-roster>div,.one-tags span,.one-box,.one-answer,.one-kpis,.one-proposal,.one-chat p,.one-lab .one-roster>div,.one-why,.one-receipt-tags .one-no,.one-slot-done,.one-slot-live,.one-gap,.one-view .one-tabs a[aria-current],.one-view :is(.one-card,.one-fold),.one-view :is(.one-tags span,.one-box,.one-answer,.one-kpis,.one-roster>div),.one-setting select,.one-form input,.one-form select,.one-form textarea,.one-line input,.one-compose input){
+  background:#18202c!important;border-color:#2c384b!important;color:#e8eef9!important;
+}
+html[data-theme=dark] .one-tabs a:not([aria-current]){color:#b3c0d4}
+html[data-theme=dark] .one-btn:not(.one-main),html[data-theme=dark] .one-link{color:#a9c4ff!important;background:#1e2d49!important}
+html[data-theme=dark] .one-lane-owner .one-theater-bubble,html[data-theme=dark] .one-lane-helper .one-theater-bubble{background:#1c2a42!important;color:#e8eef9!important;border-color:#33425a!important}
+html[data-theme=dark] .one-chat .own p,html[data-theme=dark] .one-board-avg,html[data-theme=dark] .one-wave i.lit,html[data-theme=dark] .one-slot-live .one-slot-flag{background:#22355a!important;color:#cfe0ff!important}
+html[data-theme=dark] .mk-rank.one-winner{background:#2a2a14!important;color:#ffe08a!important}
+
+/* #13 担保 wallet / escrow */
+html[data-theme=dark] :is(.es-card,.es-live,.es-settings,.es-hero,.es-search,.es-empty,.es-tracking,.es-next,.es-guide.es-card,.es-confirm p,.es-metrics div,.es-app .one-fold,.es-app .one-proposal,.es-app .one-box,.es-app .one-chat p,.es-app .one-compose,.es-app :is(input,select,textarea)){
+  background:#18202c!important;border-color:#2c384b!important;color:#e8eef9!important;
+}
+html[data-theme=dark] :is(.es-card,.es-live,.es-settings,.es-hero,.es-tracking,.es-next,.es-guide.es-card,.es-confirm p,.es-metrics div) :is(h1,h2,h3,h4,strong,b,span,p,small,label,li){color:inherit}
+html[data-theme=dark] .es-tracking li span,html[data-theme=dark] .es-guide li::before,html[data-theme=dark] .es-dot,html[data-theme=dark] .es-picto{background:#22314a!important;color:#a9c4ff!important}
+html[data-theme=dark] .es-empty,html[data-theme=dark] .es-form input[readonly]{background:#141b26!important;color:#a8b7cc!important}
+html[data-theme=dark] .es-app .one-chat .own p,html[data-theme=dark] .es-app .one-person .tt-pill,html[data-theme=dark] .es-app .one-btn:not(.one-main,[data-one=switch]),html[data-theme=dark] .es-app .es-btn.es-muted{background:#22355a!important;color:#cfe0ff!important}
+
+/* #14 信用 */
+html[data-theme=dark] :is(.cr-card,.cr-vote,.cr-delta,.cr-example em,.cr-graph,.cr-lab-head,.cr-filters a,.cr-detections a,.cr-page .cr-note,.cr-page .cr-outcome,.cr-toggle,.cr-page .cr-area,.cr-page .cr-select){
+  background:#18202c!important;border-color:#2c384b!important;color:#e8eef9!important;
+}
+html[data-theme=dark] :is(.cr-card,.cr-vote,.cr-delta,.cr-graph,.cr-lab-head,.cr-page .cr-note,.cr-page .cr-outcome) :is(h1,h2,h3,h4,strong,b,span,p,small,label){color:inherit}
+html[data-theme=dark] .cr-toggle button[aria-pressed=true],html[data-theme=dark] .cr-rule-focus{background:#22355a!important;color:#cfe0ff!important}
+html[data-theme=dark] .cr-filters a:hover,html[data-theme=dark] .cr-detections a:hover{background:#22314a!important}
+
+/* #16 日记 */
+html[data-theme=dark] :is(.dy-card,.dy-scene,.dy-aside,.dy-paper,.dy-empty,.dy-sample,.dy-logbook,.dy-fp,.dy-mood,.dy-progress,.dy-lvl,.dy-scene .dy-btn,.dy-moods .dy-btn,.dy-weather,.dy-badges i,.dy-app .dy-writer,.dy-app .dy-paper,.dy-app .dy-aside,.dy-app .dy-logbook,.dy-app .dy-empty,.dy-app .dy-moods .dy-btn) ,
+html[data-theme=dark] .dy-app :is(input:not([type=range]):not([type=checkbox]),textarea,select){
+  background:#18202c!important;border-color:#2c384b!important;color:#e8eef9!important;
+}
+html[data-theme=dark] :is(.dy-card,.dy-scene,.dy-aside,.dy-paper,.dy-sample,.dy-fp,.dy-mood,.dy-app .dy-writer) :is(h1,h2,h3,h4,strong,b,span,p,small,label){color:inherit}
+html[data-theme=dark] .dy-app .dy-nav .dy-current,html[data-theme=dark] .dy-app .dy-moods .dy-active,html[data-theme=dark] .dy-lvl,html[data-theme=dark] .dy-weather,html[data-theme=dark] .dy-badges i,html[data-theme=dark] .dy-fp-badge,html[data-theme=dark] .dy-progress{background:#22355a!important;color:#cfe0ff!important}
+html[data-theme=dark] .dy-sample[data-tone=元气],html[data-theme=dark] .dy-sample[data-tone=温柔],html[data-theme=dark] .dy-changed,html[data-theme=dark] .dy-app .dy-sample[data-tone=温柔]{background:#1d2a42!important}
+
+/* #15 派单 pilot */
+html[data-theme=dark] :is(#pilot>header,.pilot-intro,.pilot-answer,.pilot-prompts button,#pilot-form,#pilot-config input,#pilot-config select,.pilot-route,.pilot-task header span,#pilot-tips button){
+  background:#18202c!important;border-color:#2c384b!important;color:#e8eef9!important;
+}
+html[data-theme=dark] :is(pilot,.pilot-intro,.pilot-answer,.pilot-route) :is(h1,h2,h3,h4,strong,b,span,p,small,label){color:inherit}
+
+/* 运营中心 enterprise */
+html[data-theme=dark] :is(#enterprise .en-header,#enterprise .en-rail,#enterprise .en-metric,#enterprise .en-panel,#enterprise .en-tablehead,#enterprise .en-entry,#enterprise .en-summary,#enterprise .en-filter label,#enterprise select,#enterprise #en-publish :is(input,textarea),#enterprise :is(.en-open,.en-received)){
+  background:#18202c!important;border-color:#2c384b!important;color:#e8eef9!important;
+}
+html[data-theme=dark] :is(#enterprise .en-header,#enterprise .en-rail,#enterprise .en-metric,#enterprise .en-panel,#enterprise .en-summary) :is(h1,h2,h3,h4,strong,b,span,p,small,label,th,td){color:inherit}
+
+/* 市场 / 首页（#11 #12 首页卡片），保留品牌黄色 hero 作为强调色 */
+html[data-theme=dark] :is(.mk-card,.mk-current,.mk-selected,.mk-options select,.mk-note input,.mk-empty,.mk-find,.mk-sort,.mk-suggest button,.mk-spots [aria-pressed=true],.mk-mobile,.mk-balances,.mk-cost,.mk-shelf,.mk-live,.mk-helper,form.one-inline){
+  background:#18202c!important;border-color:#2c384b!important;color:#e8eef9!important;
+}
+html[data-theme=dark] :is(.mk-shelf,.mk-live,.mk-shelf a,.mk-live a) :is(h1,h2,h3,h4,strong,b,span,p,small,label){color:inherit}
+html[data-theme=dark] .tt-hero.mk-hero{background-color:transparent!important;background-blend-mode:normal!important;color:#211f1b!important}
+html[data-theme=dark] .tt-hero.mk-hero :is(h1,h2,h3,p,strong,span,small,b,label){color:inherit!important}
+html[data-theme=dark] .tt-hero.mk-hero .one-inline{background:#fff!important;color:#211f1b!important}
+html[data-theme=dark] .tt-hero.mk-hero .one-inline input{background:transparent!important;color:#211f1b!important}
+html[data-theme=dark] .mk-card:hover{background:#1d2736!important;box-shadow:0 7px 22px #0008!important}
+html[data-theme=dark] .tt-mark b{color:#f1f5fc}
+html[data-theme=dark] .tt-mark em{border-color:#33425a}
+html[data-theme=dark] .mk-navlink{color:#b3c0d4}
+html[data-theme=dark] .mk-navlink[aria-current],html[data-theme=dark] .mk-navlink:hover{color:#fff}
+html[data-theme=dark] .mk-hero,html[data-theme=dark] .mk-profile{color:#211f1b!important}
+html[data-theme=dark] .mk-hero :is(h1,h2,h3,p,strong,span,small,b),html[data-theme=dark] .mk-profile :is(h1,h2,h3,p,strong,span,small,b){color:inherit!important}
+html[data-theme=dark] .mk-intro{background:none!important;color:#e8eef9!important}
+html[data-theme=dark] .mk-intro :is(h1,h2,h3,strong,span,small,b){color:inherit!important}
+html[data-theme=dark] .mk-intro p{color:#a8b7cc!important}
+html[data-theme=dark] .mk-intro a{background:#18202c!important;border-color:#2c384b!important;color:#e8eef9!important}
+html[data-theme=dark] .mk-intro a:hover{background:#22314a!important;color:#a9c4ff!important}
+html[data-theme=dark] .mk-hero form{background:#fff!important;color:#211f1b!important}
+html[data-theme=dark] .mk-hero form input{background:transparent!important;color:#211f1b!important}
+html[data-theme=dark] .mk-hero form button,html[data-theme=dark] .mk-intro a,html[data-theme=dark] .mk-submit{background:#24221c!important;color:#fff!important}
+html[data-theme=dark] .mk-current span{color:#ffcf70!important}
+html[data-theme=dark] .mk-current small{color:#a8b7cc!important}
+html[data-theme=dark] .mk-footer{border-color:#2b3649;color:#9fb0c8}
+html[data-theme=dark] .mk-empty i,html[data-theme=dark] .mk-cats button,html[data-theme=dark] .mk-cats button:hover{background:#1d2736!important;color:#dbe5f4!important}
+html[data-theme=dark] .mk-selected,html[data-theme=dark] .mk-options,html[data-theme=dark] .mk-desc{color:#e8eef9}
+html[data-theme=dark] .mk-top .tt-switch{background:#1d2a44!important;color:#a9c4ff!important}
+html[data-theme=dark] .mk-welcome .tt-head{background:#2a2a14!important;color:#ffe08a!important}
+
+/* 助手面板（#pilot）深色 */
+html[data-theme=dark] #pilot{--wave:#7da4ff;--sky:#1e2d49;--sea:#e8eef9;--slate:#9fb0c8;background:linear-gradient(155deg,#141d2b,#18202c 60%)!important;color:#e8eef9!important;border:1px solid #2c384b!important}
+html[data-theme=dark] #pilot>header{background:#192331!important;border-bottom-color:#2c384b!important}
+html[data-theme=dark] #pilot>header button{color:#b3c0d4!important}
+html[data-theme=dark] #pilot>header button:hover:not(:disabled){background:#24314a!important;color:#a9c4ff!important}
+html[data-theme=dark] #pilot-mode{color:#9fb0c8!important}
+html[data-theme=dark] #pilot-log{scrollbar-color:#33425a transparent}
+html[data-theme=dark] #pilot-note{color:#8fa0b8!important}
+html[data-theme=dark] #pilot-launch{background:#1c2b44!important;border-color:#33425a!important}
+
+/* 标签导航、钱包额度、确认授权等细节 */
+html[data-theme=dark] .one-tabs,.dy-nav{background:#141c28!important;border-color:#2c384b!important;color:#b3c0d4!important}
+html[data-theme=dark] .one-tabs a,.dy-nav a{color:#b3c0d4!important}
+html[data-theme=dark] :is(.one-tabs a[aria-current],.dy-nav a[aria-current],.dy-nav .dy-current){background:#22355a!important;color:#fff!important}
+html[data-theme=dark] .es-use{background:#232a1d!important;color:#f5e6b8!important;border-color:#3c4530!important}
+html[data-theme=dark] .es-use :is(b,strong,span,small){color:inherit!important}
+html[data-theme=dark] .es-flow-check.ok{background:#173228!important;color:#7be3c7!important;border-color:#245241!important}
+html[data-theme=dark] :is(.es-preview,.one-consent,.one-compose .one-line){background:#141b26!important;color:#e8eef9!important;border-color:#2c384b!important}
+html[data-theme=dark] :is(.es-preview,.one-consent,.one-compose .one-line) :is(p,small,span,label,strong){color:inherit!important}
+
+/* AI 同伴独立页（index.html / app.css） */
+html[data-theme=dark] body.companion,html[data-theme=dark] #app{background:#0f141c!important;color:#e8eef9!important}
+html[data-theme=dark] #app :is(.card,.panel,.msg,.bubble,.composer,.sidebar,.chat,.composer-box){background:#18202c!important;border-color:#2c384b!important;color:#e8eef9!important}
+
+/* 主题切换按钮（固定右下，移动端上移避开底栏） */
+#tt-theme-toggle{position:fixed;right:18px;bottom:18px;z-index:120;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#172842;border:1px solid #dbe5f2;box-shadow:0 6px 18px rgba(15,23,42,.18);cursor:pointer;padding:0;line-height:1;transition:transform .15s,background .15s,color .15s}
+#tt-theme-toggle:hover{transform:translateY(-2px)}
+#tt-theme-toggle svg{display:block}
+html[data-theme=dark] #tt-theme-toggle{background:#1c2636;color:#ffe08a;border-color:#33425a}
+@media(max-width:760px){#tt-theme-toggle{right:12px;bottom:76px;width:40px;height:40px}}
+@media print{#tt-theme-toggle{display:none!important}}

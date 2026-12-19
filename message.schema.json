@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TUNTUN/2.0 校园互助消息",
+  "description": "校验 orders[].a2a.messages 中的单条记录。传输层应开启 date-time 校验；双方身份、是否本人、授权、时序、邀请次数及实际变更列表由服务器另行核对。",
+  "type": "object",
+  "required": ["v", "id", "taskId", "from", "to", "type", "at", "body"],
+  "additionalProperties": false,
+  "properties": {
+    "v": {"const": "2.0"},
+    "id": {"type": "string", "pattern": "^m[1-9][0-9]*$", "maxLength": 20},
+    "taskId": {"type": "string", "pattern": "^TT[A-F0-9]{12}$", "maxLength": 14},
+    "from": {"$ref": "#/$defs/agent"},
+    "to": {"$ref": "#/$defs/agent"},
+    "at": {
+      "type": "string", "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$"
+    },
+    "type": {"type": "string"},
+    "body": {"type": "object"}
+  },
+  "oneOf": [
+    {"properties": {"type": {"const": "task.invite"}, "body": {"$ref": "#/$defs/invite"}}},
+    {"properties": {"type": {"const": "rule.check"}, "body": {"$ref": "#/$defs/check"}}},
+    {"properties": {"type": {"enum": ["offer.propose", "deal.confirm"]}, "body": {"$ref": "#/$defs/agreement"}}},
+    {"properties": {"type": {"const": "offer.counter"}, "body": {"$ref": "#/$defs/counter"}}},
+    {
+      "properties": {
+        "type": {"enum": ["offer.decline", "task.cancel", "meal.picked", "meal.arrived", "meal.received",
+                          "points.settle", "review.reveal", "dispute.open", "dispute.resolve"]},
+        "body": {"$ref": "#/$defs/update"}
+      }
+    }
+  ],
+  "$defs": {
+    "agent": {"type": "string", "minLength": 1, "maxLength": 64, "not": {"pattern": "[^a-zA-Z0-9_-]"}},
+    "place": {"type": "string", "minLength": 1, "maxLength": 36, "pattern": "\\S"},
+    "message": {
+      "type": "object", "required": ["text", "style"],
+      "properties": {
+        "text": {"type": "string", "pattern": "\\S", "maxLength": 512},
+        "style": {"enum": ["温柔", "元气", "理性", "幽默", "学霸"]}
+      }
+    },
+    "terms": {
+      "type": "object",
+      "required": ["points", "dropoff", "deadline"],
+      "properties": {
+        "points": {"type": "integer", "minimum": 1, "maximum": 50, "description": "沙盒虚拟积分"},
+        "dropoff": {"$ref": "#/$defs/place"},
+        "deadline": {"type": "integer", "minimum": 1, "maximum": 253402300799, "description": "Unix 秒"}
+      }
+    },
+    "invite": {
+      "type": "object",
+      "allOf": [{"$ref": "#/$defs/message"}, {"$ref": "#/$defs/terms"}],
+      "required": ["round", "title", "pickup"],
+      "properties": {
+        "round": {"type": "integer", "minimum": 1, "description": "邀请轮号，非本轮人数"},
+        "title": {"type": "string", "minLength": 1, "maxLength": 40, "pattern": "\\S"},
+        "pickup": {"$ref": "#/$defs/place"}
+      },
+      "unevaluatedProperties": false
+    },
+    "check": {
+      "type": "object", "allOf": [{"$ref": "#/$defs/message"}],
+      "required": ["passed"],
+      "properties": {"passed": {"type": "boolean", "description": "仅表示预审通过，不等于本人同意"}},
+      "unevaluatedProperties": false
+    },
+    "agreement": {
+      "type": "object",
+      "allOf": [{"$ref": "#/$defs/message"}, {"$ref": "#/$defs/terms"}],
+      "unevaluatedProperties": false
+    },
+    "counter": {
+      "type": "object",
+      "allOf": [{"$ref": "#/$defs/message"}, {"$ref": "#/$defs/terms"}],
+      "required": ["changes"],
+      "properties": {
+        "changes": {"type": "array", "minItems": 1, "maxItems": 3, "uniqueItems": true,
+                    "items": {"enum": ["积分", "时间", "交接点"]}}
+      },
+      "unevaluatedProperties": false
+    },
+    "update": {
+      "type": "object", "allOf": [{"$ref": "#/$defs/message"}], "unevaluatedProperties": false
+    }
+  }
+}
